@@ -1,4 +1,4 @@
-import { safeBase64Encode, safeBase64Decode } from "../../../../shared";
+import { safeBase64Encode, safeBase64Decode, safeBase64DecodeJson } from "../../../../shared";
 import { SupportedEVMNetworks, SupportedSVMNetworks } from "../../../../types";
 import {
   PaymentPayload,
@@ -50,8 +50,7 @@ export function encodePayment(payment: PaymentPayload): string {
  * @returns The decoded and validated PaymentPayload object
  */
 export function decodePayment(payment: string): PaymentPayload {
-  const decoded = safeBase64Decode(payment);
-  const parsed = JSON.parse(decoded);
+  const parsed = safeBase64DecodeJson<PaymentPayload>(payment);
 
   let obj: PaymentPayload;
 

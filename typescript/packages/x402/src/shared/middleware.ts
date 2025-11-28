@@ -11,7 +11,7 @@ import {
   SPLTokenAmount,
 } from "../types";
 import { RoutesConfig } from "../types";
-import { safeBase64Decode } from "./base64";
+import { safeBase64Decode, safeBase64DecodeJson } from "./base64";
 import { getUsdcChainConfigForChain } from "./evm";
 import { getNetworkId } from "./network";
 
@@ -200,11 +200,10 @@ export function findMatchingPaymentRequirements(
  * @returns The decoded payment response
  */
 export function decodeXPaymentResponse(header: string) {
-  const decoded = safeBase64Decode(header);
-  return JSON.parse(decoded) as {
+  return safeBase64DecodeJson<{
     success: boolean;
     transaction: Hex;
     network: Network;
     payer: Address;
-  };
+  }>(header);
 }
